@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 
 # Set the project name and language
-project(forescout)
+project(task_manager)
 
 # Enable testing
 enable_testing()
@@ -9,12 +9,12 @@ enable_testing()
 # Set the C++ standard to C++20
 set(CMAKE_CXX_STANDARD 20)
 
-# Set the include directories for the forescout executable
+# Set the include directories for the task_manager executable
 include_directories(
     include
 )
 
-# Set the source files for the forescout executable
+# Set the source files for the task_manager executable
 set(SOURCES
     src/PeriodicTask.cpp
     src/TaskManager.cpp
@@ -22,7 +22,7 @@ set(SOURCES
     src/Logger.cpp
 )
 
-# Set the header files for the forescout executable
+# Set the header files for the task_manager executable
 set(HEADERS
     include/PeriodicTask.h
     include/TaskManager.h
@@ -31,8 +31,8 @@ set(HEADERS
     include/Packet.h
 )
 
-# Add the forescout executable with the specified source and header files
-add_executable(forescout src/main.cpp ${SOURCES} ${HEADERS})
+# Add the task_manager executable with the specified source and header files
+add_executable(task_manager src/main.cpp ${SOURCES} ${HEADERS})
 
 
 # Link the GTest.Test library for testing
