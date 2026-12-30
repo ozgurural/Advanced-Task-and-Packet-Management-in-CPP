@@ -4,10 +4,10 @@
 
 ```mermaid
 flowchart LR
-    P[Packets with a time stamp] --> M[(Map, sorted by time)]
-    T[Tasks with an interval] --> M
-    M --> W[Task thread, wakes once a second]
-    W -->|interval is over| F[Your function, once per packet]
+    packets["Packets with a time stamp"] --> map["One map, sorted by time"]
+    tasks["Tasks with an interval"] --> map
+    map --> thread["Task thread, wakes once a second"]
+    thread -- "interval is over" --> run["Your function, once per packet"]
 ```
 
 A task and a packet belong together when they carry the same number: a task with the interval 5000 gets the packets stamped 5000, once every 5000 milliseconds.
